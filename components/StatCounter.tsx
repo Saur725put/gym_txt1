@@ -25,14 +25,14 @@ export default function StatCounter({ target, suffix = "", label }: StatCounterP
             const duration = 1400;
             const start = performance.now();
 
-            function tick(now: number) {
+            const tick = (now: number) => {
               const progress = Math.min(1, (now - start) / duration);
               const eased = 1 - Math.pow(1 - progress, 3);
               setValue(Math.round(eased * target));
               if (progress < 1) {
                 requestAnimationFrame(tick);
               }
-            }
+            };
             requestAnimationFrame(tick);
             observer.unobserve(el);
           }
